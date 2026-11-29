@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星陨之地 · 官方站点</title>
+<style>
+:root{--bg:#0a0a14;--card:#15152b;--line:rgba(255,255,255,.09);--txt:#eef0ff;--dim:#9aa0bd;--acc:#7c5cff;--acc2:#22d3ee;--r:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(700px 500px at 15% -5%,rgba(124,92,255,.28),transparent 70%),radial-gradient(600px 420px at 92% 8%,rgba(34,211,238,.16),transparent 70%);pointer-events:none;z-index:-1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(10,10,20,.72);border-bottom:1px solid transparent;transition:.3s}
+header.on{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:26px;height:70px}
+.logo{font-weight:800;font-size:18px;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 0 14px var(--acc)}
+.nav nav{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--dim)}
+.nav nav a{transition:.25s}
+.nav nav a:hover{color:var(--acc2)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;border:none;cursor:pointer;font-size:15px;font-family:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--acc),#4f8cff);box-shadow:0 12px 30px -12px rgba(124,92,255,.95);transition:.3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 38px -14px rgba(124,92,255,1)}
+.btn.sm{padding:9px 20px;font-size:14px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);box-shadow:none}
+.btn.ghost:hover{border-color:var(--acc2);color:var(--acc2)}
+.hero{padding:96px 0 76px}
+.hero-in{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
+.tag{display:inline-block;font-size:13px;color:#c9c3ff;background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.4);padding:6px 15px;border-radius:999px;margin-bottom:22px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.16;letter-spacing:-.02em;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(96deg,#8f7bff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--dim);font-size:16.5px;margin:20px 0 30px;max-width:520px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.meta{margin-top:22px;font-size:13px;color:#6f7695}
+.orb{position:relative;width:248px;height:248px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle at 33% 27%,#9b7dff,#2b1c6b 56%,#0c0b18);box-shadow:0 0 100px -14px rgba(124,92,255,.85),inset 0 0 60px rgba(34,211,238,.22);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.ring{position:absolute;inset:-30px;border:1px dashed rgba(34,211,238,.35);border-radius:50%;animation:spin 24s linear infinite}
+.ring.two{inset:-56px;border-color:rgba(124,92,255,.25);animation-duration:40s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sec{padding:78px 0}
+.kicker{font-size:12px;letter-spacing:.22em;color:var(--acc2);text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(23px,3.6vw,33px);letter-spacing:-.01em;margin-bottom:12px}
+.sub{color:var(--dim);max-width:600px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:18px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;transition:.35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.55);box-shadow:0 22px 44px -22px rgba(124,92,255,.85)}
+.card .ic{font-size:26px;display:block;margin-bottom:14px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14.2px;color:var(--dim)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.shot{height:176px;border-radius:var(--r);border:1px solid var(--line);position:relative;overflow:hidden;transition:.35s}
+.shot:hover{transform:scale(1.02);border-color:rgba(34,211,238,.5)}
+.shot span{position:absolute;left:16px;bottom:13px;font-size:13.5px;text-shadow:0 2px 10px #000}
+.s1{background:radial-gradient(circle at 72% 22%,#a27bff,transparent 55%),linear-gradient(140deg,#1b1440,#0b0b1a)}
+.s2{background:radial-gradient(circle at 28% 70%,#22d3ee,transparent 58%),linear-gradient(140deg,#0d2333,#0b0b1a)}
+.s3{background:radial-gradient(circle at 60% 40%,#ff7ab6,transparent 52%),linear-gradient(140deg,#2a1130,#0b0b1a)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 14px;transition:.35s}
+.stat:hover{border-color:rgba(34,211,238,.45)}
+.stat b{display:block;font-size:28px;background:linear-gradient(100deg,#a89cff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13.5px;color:var(--dim)}
+.cta-card{background:linear-gradient(150deg,rgba(124,92,255,.22),rgba(34,211,238,.09));border:1px solid rgba(124,92,255,.35);border-radius:24px;padding:48px 34px;text-align:center}
+.cta-card p{color:#c3c8e2;margin:10px auto 26px;max-width:460px;font-size:15px}
+.sub-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+input{background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--txt);padding:13px 20px;border-radius:999px;font-size:15px;font-family:inherit;outline:none;width:min(300px,100%);transition:.25s}
+input:focus{border-color:var(--acc2);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.note{font-size:13.5px;color:var(--acc2);height:20px;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#6f7695}
+.foot a:hover{color:var(--acc2)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){.hero{padding:56px 0 40px}.hero-in{grid-template-columns:1fr;text-align:center;gap:34px}.lead{margin-left:auto;margin-right:auto}.cta{justify-content:center}.orb{width:186px;height:186px;font-size:44px;order:-1}.ring{inset:-20px}.ring.two{inset:-38px}.nav nav{display:none}.sec{padding:56px 0}.cta-card{padding:36px 20px}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="wrap nav">
+<a class="logo" href="#"><span class="dot"></span>星陨之地</a>
+<nav><a href="#feature">游戏特色</a><a href="#world">世界观</a><a href="#data">数据</a><a href="#join">加入我们</a></nav>
+<a class="btn sm" href="#join">立即试玩</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-in">
+<div>
+<span class="tag">🎮 独立动作冒险 RPG · 现已开放测试</span>
+<h1>在坠落的星海里<br><em>重建你的浮空王国</em></h1>
+<p class="lead">《星陨之地》是一款俯视角动作冒险游戏。探索被陨星撕裂的七座浮空群岛，收集星核碎片，唤醒沉睡的守护者，与好友并肩对抗吞噬光明的深渊。</p>
+<div class="cta"><a class="btn" href="#join">免费下载试玩</a><a class="btn ghost" href="#world">观看预告片</a></div>
+<p class="meta">支持 Windows / macOS / Steam Deck · 全程中文配音 · 单机与四人联机</p>
+</div>
+<div class="orb"><div class="ring"></div><div class="ring two"></div><span>🌌</span></div>
+</div></section>
+
+<section class="sec" id="feature"><div class="wrap">
+<p class="kicker">Features</p>
+<h2>每一次坠落，都是一次成长</h2>
+<p class="sub">我们花了四年时间打磨手感与节奏，让探索、战斗和建造三件事彼此咬合。</p>
+<div class="grid">
+<div class="card"><span class="ic">🌠</span><h3>星核构筑</h3><p>超过 60 种星核能力自由组合，同一场战斗可以有截然不同的解法。</p></div>
+<div class="card"><span class="ic">⚔️</span><h3>无缝联机</h3><p>最多四人随时进出你的世界，进度自动同步，不掉队也不打乱节奏。</p></div>
+<div class="card"><span class="ic">🗺️</span><h3>手绘群岛</h3><p>七座群岛全部手工绘制，隐藏洞穴、废弃信标与未署名的手写信。</p></div>
+<div class="card"><span class="ic">🎼</span><h3>动态交响</h3><p>音乐随战斗强度实时编排，由 42 人弦乐团实录完成。</p></div>
+<div class="card"><span class="ic">🧩</span><h3>随机事件</h3><p>每次开新档都会遇到不同的旅人、商队与灾变，故事从不重复。</p></div>
+<div class="card"><span class="ic">🏰</span><h3>营地经营</h3><p>把废墟变成庇护所，招募流浪者，让灯火重新在群岛上亮起。</p></div>
+</div>
+</div></section>
+
+<section class="sec" id="world"><div class="wrap">
+<p class="kicker">World</p>
+<h2>七个世界，一段共同的坠落</h2>
+<p class="sub">陨星带走了天空的秩序，也留下了它最珍贵的礼物——星核。</p>
+<div class="shots">
+<div class="shot s1"><span>雾隐港 · 残存的最后一座灯塔</span></div>
+<div class="shot s2"><span>深蓝裂谷 · 沉没的观测站</span></div>
+<div class="shot s3"><span>赤星高原 · 守护者长眠之地</span></div>
+</div>
+</div></section>
+
+<section class="sec" id="data"><div class="wrap">
+<div class="stats">
+<div class="stat"><b>1200万</b><span>全球玩家下载</span></div>
+<div class="stat"><b>96%</b><span>Steam 好评率</span></div>
+<div class="stat"><b>42 小时</b><span>主线平均时长</span></div>
+<div class="stat"><b>4 人</b><span>联机队伍上限</span></div>
+</div>
+</div></section>
+
+<section class="sec" id="join"><div class="wrap"><div class="cta-card reveal">
+<h2>现在预约，领取限定星核「初光」</h2>
+<p>留下邮箱，第一时间收到测试资格、更新公告与开发者日志。我们不发广告，每月最多两封。</p>
+<form class="sub-form" onsubmit="return join(event)">
+<input type="email" placeholder="你的邮箱地址" required>
+<button class="btn" type="submit">预约测试</button>
+</form>
+<p class="note" id="note"></p>
+</div></div></section>
+
+<footer><div class="wrap foot">
+<span>© 2024 星陨之地工作室 · 用心做一款能玩很久的游戏</span>
+<span><a href="#feature">开发者日志</a> · <a href="#world">社区</a> · <a href="#join">联系我们</a></span>
+</div></footer>
+
+<script>
+const hd=document.getElementById('hd');
+addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>10));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card,.shot,.stat,.cta-card').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%6*70)+'ms';io.observe(el)});
+function join(e){e.preventDefault();const n=document.getElementById('note');n.textContent='✅ 预约成功！测试资格将发送到你的邮箱，请留意收件箱。';e.target.reset();return false}
+</script>
+</body>
+</html>
